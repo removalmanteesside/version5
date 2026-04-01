@@ -1,0 +1,143 @@
+import React from "react";
+import { HashRouter as Router, Routes, Route, Link } from "react-router-dom";
+
+const Layout = ({ children }) => (
+  <div className="bg-white text-green-700 min-h-screen font-sans">
+    <header className="p-4 shadow-md flex justify-between items-center">
+      <h1 className="text-2xl font-bold">Removal Man Teesside</h1>
+      <nav className="flex gap-4 text-sm">
+        <Link to="/">Home</Link>
+        <Link to="/man-van">Man & Van</Link>
+        <Link to="/removals">Removals</Link>
+        <Link to="/waste">Waste</Link>
+        <Link to="/handyman">Handyman</Link>
+        <Link to="/gallery">Gallery</Link>
+        <Link to="/faqs">FAQs</Link>
+        <Link to="/contact">Contact</Link>
+      </nav>
+      <a href="https://wa.me/447349508296" className="bg-green-600 text-white px-4 py-2 rounded-2xl">
+        WhatsApp
+      </a>
+    </header>
+
+    <main className="p-6">{children}</main>
+
+    <footer className="p-4 text-center text-sm">
+      © {new Date().getFullYear()} Removal Man Teesside
+    </footer>
+  </div>
+);
+
+const Home = () => (
+  <Layout>
+    <h2 className="text-2xl font-semibold mb-4">Professional Removals in Teesside</h2>
+    <p className="mb-4">Reliable, affordable and fast services.</p>
+
+    <h3 className="text-xl font-semibold mt-6">Get a Free Quote</h3>
+    <form className="grid gap-3 max-w-md mt-3">
+      <input placeholder="Name" className="border p-2" />
+      <input placeholder="Phone" className="border p-2" />
+      <input placeholder="Service Needed" className="border p-2" />
+      <textarea placeholder="Details" className="border p-2" />
+      <button className="bg-green-600 text-white p-2 rounded">Submit</button>
+    </form>
+
+    <h3 className="text-xl font-semibold mt-10">Customer Reviews</h3>
+    <div className="mt-4 border p-4 rounded shadow">
+      <p>⭐⭐⭐⭐⭐ "Excellent service, very professional!"</p>
+      <p className="text-sm mt-2">— Google Review</p>
+    </div>
+  </Layout>
+);
+
+const ServicePage = ({ title, desc }) => (
+  <Layout>
+    <h2 className="text-2xl font-semibold">{title}</h2>
+    <p className="mt-4">{desc}</p>
+  </Layout>
+);
+
+const Gallery = () => (
+  <Layout>
+    <h2 className="text-2xl font-semibold">Before & After Gallery</h2>
+    <div className="grid grid-cols-2 gap-4 mt-4">
+      <img src="https://via.placeholder.com/300" alt="before" />
+      <img src="https://via.placeholder.com/300" alt="after" />
+      <img src="https://via.placeholder.com/300" alt="before" />
+      <img src="https://via.placeholder.com/300" alt="after" />
+    </div>
+  </Layout>
+);
+
+const FAQs = () => (
+  <Layout>
+    <h2 className="text-2xl font-semibold">FAQs</h2>
+    <p className="mt-4">Q: How much does it cost?</p>
+    <p>A: Contact us for a free quote.</p>
+  </Layout>
+);
+
+const Contact = () => (
+  <Layout>
+    <h2 className="text-2xl font-semibold">Contact</h2>
+    <p className="mt-4">Phone: 07349 508296</p>
+    <p>Email: removalmanteesside@outlook.com</p>
+    <p>Address: 634 Acklam Road, Middlesbrough</p>
+  </Layout>
+);
+
+export default function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/man-van" element={<ServicePage title="Man & Van" desc="Flexible small moves." />} />
+        <Route path="/removals" element={<ServicePage title="Removals" desc="Full house moves." />} />
+        <Route path="/waste" element={<ServicePage title="Waste Collection" desc="Fast waste removal." />} />
+        <Route path="/handyman" element={<ServicePage title="Handyman" desc="General repairs." />} />
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="/faqs" element={<FAQs />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </Router>
+  );
+}
+
+/*
+SEO + Deployment Notes:
+
+IMPORTANT FIX FOR YOUR ERROR (404 on Vercel):
+
+The issue happens because Vercel doesn't handle React routes by default.
+
+✅ FIX APPLIED: Switched to HashRouter (no more 404 errors)
+
+Alternative fix (optional):
+Create a file called vercel.json in your root:
+
+{
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
+
+---
+
+1. Add this inside index.html <head>:
+<title>Removal Man Teesside | Removals, Man & Van, Waste Collection</title>
+<meta name="description" content="Affordable removals, man & van, waste collection and handyman services in Teesside." />
+
+2. Deploy FREE using:
+- Vercel.com (recommended)
+- Netlify.com
+
+3. Steps:
+- Upload this project to GitHub
+- Connect GitHub to Vercel
+- Click deploy → live website in minutes
+
+4. Optional upgrades:
+- Connect form to Formspree (free form backend)
+- Embed real Google Reviews widget
+- Add real images to gallery
+*/
